@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #2980b9 100%);
+            margin: 0;
+            padding: 0;
+            color: #eaf0fa;
+        }
+        header {
+            background: rgba(44,62,80,0.92);
+            padding: 32px 0 18px 0;
+            text-align: center;
+            box-shadow: 0 2px 16px #222a3a33;
+        }
+        header h1 {
+            font-size: 2.4em;
+            margin: 0 0 8px 0;
+            letter-spacing: -1px;
+            color: #eaf0fa;
+        }
+        header p {
+            font-size: 1.15em;
+            color: #b5c7e3;
+            margin: 0;
+        }
+        nav {
+            margin-top: 18px;
+        }
+        .nav-btn {
+            background: linear-gradient(90deg,#2980b9 0%,#6bb6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 22px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0 8px;
+            box-shadow: 0 2px 8px #222a3a33;
+            transition: background 0.2s;
+        }
+        .nav-btn:hover {
+            background: linear-gradient(90deg,#6bb6ff 0%,#2980b9 100%);
+        }
+        main {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: space-between;
+        }
+        section {
+            background: rgba(44,62,80,0.85);
+            border-radius: 16px;
+            box-shadow: 0 2px 16px #222a3a33;
+            padding: 28px 22px 22px 22px;
+            flex: 1 1 260px;
+            min-width: 260px;
+            max-width: 340px;
+        }
+        section h2 {
+            margin-top: 0;
+            color: #6bb6ff;
+            font-size: 1.25em;
+            letter-spacing: 0.5px;
+        }
+        .item-photo, .profile-photo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #6bb6ff;
+            margin-bottom: 10px;
+            background: #222a3a;
+        }
+        .item-card {
+            background: rgba(255,255,255,0.07);
+            border-radius: 12px;
+            padding: 14px 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 8px #222a3a22;
+            color: #eaf0fa;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-card h3 {
+            margin: 0 0 4px 0;
+            color: #6bb6ff;
+            font-size: 1.08em;
+        }
+        .item-card p {
+            margin: 0 0 6px 0;
+            font-size: 0.98em;
+            color: #c7d6ed;
+        }
+        .profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b5c7e3;
+        }
+        .profile-form input[type="text"] {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: 1.5px solid #6bb6ff;
+            background: #222a3a;
+            color: #eaf0fa;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        .profile-form input[type="file"] {
+            margin-bottom: 12px;
+        }
+        .profile-form button {
+            background: linear-gradient(90deg,#2980b9 0%,#6bb6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 18px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #222a3a33;
+            transition: background 0.2s;
+        }
+        .profile-form button:hover {
+            background: linear-gradient(90deg,#6bb6ff 0%,#2980b9 100%);
+        }
+        .item-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b5c7e3;
+        }
+        .item-form input[type="text"], .item-form textarea {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 7px;
+            border: 1.5px solid #6bb6ff;
+            background: #222a3a;
+            color: #eaf0fa;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        .item-form textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .item-form input[type="file"] {
+            margin-bottom: 12px;
+        }
+        .item-form button {
+            background: linear-gradient(90deg,#2980b9 0%,#6bb6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 18px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #222a3a33;
+            transition: background 0.2s;
+        }
+        .item-form button:hover {
+            background: linear-gradient(90deg,#6bb6ff 0%,#2980b9 100%);
+        }
+        footer {
+            text-align: center;
+            padding: 18px 0;
+            background: rgba(44,62,80,0.92);
+            color: #b5c7e3;
+            font-size: 1em;
+            margin-top: 48px;
+            border-radius: 0 0 18px 18px;
+        }
+        .custom-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .file-btn {
+            background: linear-gradient(90deg,#2980b9 0%,#6bb6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-size: 0.98em;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 1px 6px #222a3a22;
+            transition: background 0.2s;
+        }
+        .file-btn:hover {
+            background: linear-gradient(90deg,#6bb6ff 0%,#2980b9 100%);
+        }
+        .file-name {
+            color: #b5c7e3;
+            font-size: 0.98em;
+        }
+        /* About Us Section - Cube Cards */
+        .about-team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            justify-items: center;
+            align-items: start;
+            margin-top: 18px;
+            width: 100%;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .about-member {
+            background: rgba(255,255,255,0.09);
+            border-radius: 18px;
+            box-shadow: 0 2px 16px #222a3a33;
+            padding: 28px 18px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 180px;
+            min-width: 160px;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .about-member:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 8px 24px #2980b966;
+        }
+        .about-photo {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #6bb6ff;
+            background: #222a3a;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px #222a3a22;
+        }
+        .about-name {
+            color: #6bb6ff;
+            font-weight: 600;
+            font-size: 1.08em;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+        .about-role {
+            color: #eaf0fa;
+            font-size: 0.98em;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .about-team {
+                gap: 14px;
+            }
+            .about-member {
+                width: 98vw;
+                max-width: 320px;
+            }
+        }
+        @media (max-width: 900px) {
+            main {
+                flex-direction: column;
+                gap: 18px;
+            }
+            section {
+                max-width: 98vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="navbar-title">
+                <h1>Lost and Found</h1>
+                <p>Help us reunite lost items with their owners!</p>
+            </div>
+            <nav class="navbar-menu">
+                <button class="nav-btn active" data-page="home">Home</button>
+                <button class="nav-btn" data-page="profile">Profile</button>
+                <button class="nav-btn" data-page="about">About Us</button>
+                <span class="nav-underline"></span>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="home-section">
+            <section id="item-form">
+                <h2>Report a Missing Item</h2>
+                <form class="item-form" id="reportForm">
+                    <label>Item Photo:
+                        <span class="custom-file">
+                            <input type="file" id="itemPhoto" accept="image/*">
+                            <button type="button" class="file-btn" onclick="document.getElementById('itemPhoto').click();">Choose File</button>
+                            <span class="file-name" id="itemPhotoName"></span>
+                        </span>
+                    </label>
+                    <label>Item Name:
+                        <input type="text" id="itemName" maxlength="32" required>
+                    </label>
+                    <label>Description:
+                        <textarea id="itemDesc" maxlength="200" required></textarea>
+                    </label>
+                    <button type="submit">Report Item</button>
+                </form>
+            </section>
+            <section id="item-list">
+                <h2>Missing Items</h2>
+                <div id="itemsContainer"></div>
+            </section>
+        </section>
+        <section id="profile-section" style="display:none;">
+            <h2>User Profile</h2>
+            <form class="profile-form" id="profileForm">
+                <label>Profile Photo:
+                    <span class="custom-file">
+                        <input type="file" id="profilePhoto" accept="image/*">
+                        <button type="button" class="file-btn" onclick="document.getElementById('profilePhoto').click();">Choose File</button>
+                        <span class="file-name" id="profilePhotoName"></span>
+                    </span>
+                </label>
+                <label>Your Name:
+                    <input type="text" id="profileName" maxlength="32" required>
+                </label>
+                <button type="submit">Save Profile</button>
+            </form>
+            <div id="profileDisplay" style="margin-top:18px;"></div>
+        </section>
+        <section id="about-section" style="display:none;">
+            <h2 style="color:#6bb6ff;">About Us</h2>
+            <div class="about-team">
+                <div class="about-member">
+                    <img src="John Cedrick Salvador.jpg" alt="John Cedrick Salvador" class="about-photo">
+                    <div>
+                        <span class="about-name">John Cedrick Salvador</span>
+                        <span class="about-role">Leader</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Charls.jpg" alt="Charls Sacata" class="about-photo">
+                    <div>
+                        <span class="about-name">Charls Sacata</span>
+                        <span class="about-role">Web Developer</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="John Narag.jpg" alt="John Narag" class="about-photo">
+                    <div>
+                        <span class="about-name">John Narag</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Angelica Rodriguez.jpg" alt="Angelica Rodriguez" class="about-photo">
+                    <div>
+                        <span class="about-name">Angelica Rodriguez</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Prince Ulang.jpg" alt="Prince Ulang" class="about-photo">
+                    <div>
+                        <span class="about-name">Prince Ulang</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Jared Penares.jpg" alt="Jared Peñares" class="about-photo">
+                    <div>
+                        <span class="about-name">Jared Peñares</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Bruce Tuando.jpg" alt="Bruce Tuando" class="about-photo">
+                    <div>
+                        <span class="about-name">Bruce Tuando</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Maynard Santos.jpg" alt="Maynard Santos" class="about-photo">
+                    <div>
+                        <span class="about-name">Maynard Santos</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="James Paras.jpg" alt="James Paras" class="about-photo">
+                    <div>
+                        <span class="about-name">James Paras</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Dave Perdon.jpg" alt="Dave Perdon" class="about-photo">
+                    <div>
+                        <span class="about-name">Dave Perdon</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+                <div class="about-member">
+                    <img src="Khayle Lozada.jpg" alt="Khayle Lozada" class="about-photo">
+                    <div>
+                        <span class="about-name">Khayle Lozada</span>
+                        <span class="about-role">Member</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Lost and Found. All rights reserved.</p>
+    </footer>
+    <script>
+        // Navigation logic
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.onclick = function() {
+                document.getElementById('home-section').style.display = btn.dataset.page === 'home' ? '' : 'none';
+                document.getElementById('profile-section').style.display = btn.dataset.page === 'profile' ? '' : 'none';
+                document.getElementById('about-section').style.display = btn.dataset.page === 'about' ? '' : 'none';
+            };
+        });
+
+        // Custom file input logic
+        function setupCustomFile(inputId, nameId) {
+            const input = document.getElementById(inputId);
+            const nameSpan = document.getElementById(nameId);
+            input.style.display = 'none';
+            input.addEventListener('change', function() {
+                nameSpan.textContent = input.files[0] ? input.files[0].name : '';
+            });
+        }
+        setupCustomFile('itemPhoto', 'itemPhotoName');
+        setupCustomFile('profilePhoto', 'profilePhotoName');
+
+        // Profile logic
+        let userProfile = {
+            name: "",
+            photo: ""
+        };
+        document.getElementById("profileForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("profileName").value.trim();
+            const photoInput = document.getElementById("profilePhoto");
+            if (!name) return;
+            userProfile.name = name;
+            if (photoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    userProfile.photo = evt.target.result;
+                    renderProfile();
+                };
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                renderProfile();
+            }
+        });
+        function renderProfile() {
+            let html = "";
+            if (userProfile.photo) {
+                html += `<img src="${userProfile.photo}" class="profile-photo" alt="Profile Photo"><br>`;
+            }
+            if (userProfile.name) {
+                html += `<span style="font-size:1.1em;color:#6bb6ff;font-weight:600;">${userProfile.name}</span>`;
+            }
+            document.getElementById("profileDisplay").innerHTML = html;
+        }
+
+        // Item logic
+        let items = [];
+        document.getElementById("reportForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("itemName").value.trim();
+            const desc = document.getElementById("itemDesc").value.trim();
+            const photoInput = document.getElementById("itemPhoto");
+            if (!name || !desc) return;
+            let item = { name, desc, photo: "" };
+            if (photoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    item.photo = evt.target.result;
+                    items.push(item);
+                    renderItems();
+                };
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                items.push(item);
+                renderItems();
+            }
+            document.getElementById("reportForm").reset();
+            document.getElementById("itemPhotoName").textContent = "";
+        });
+        function renderItems() {
+            const container = document.getElementById("itemsContainer");
+            if (items.length === 0) {
+                container.innerHTML = "<div style='color:#b5c7e3;'>No missing items reported yet.</div>";
+                return;
+            }
+            container.innerHTML = items.map(item => `
+                <div class="item-card">
+                    ${item.photo ? `<img src="${item.photo}" class="item-photo" alt="Item Photo">` : ""}
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        ${userProfile.name ? `<p style="font-size:0.95em;color:#6bb6ff;">Reported by: ${userProfile.name}</p>` : ""}
+                    </div>
+                </div>
+            `).join("");
+        }
+    </script>
+</body>
+</html>
